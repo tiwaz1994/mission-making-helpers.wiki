@@ -1,0 +1,2 @@
+Sync one or more objects to this module. The modules init code will then run for any object of the same type that are created during the mission.
+Tick the retroactive box if you also want to apply the code to already existing (placed in 3den) objects.
