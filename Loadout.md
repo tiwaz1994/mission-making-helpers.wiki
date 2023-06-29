@@ -18,4 +18,4 @@ Objects synced to this module will have actions on them to select from loadouts 
 
 How to sync:
 
-![image](https://github.com/tiwaz1994/mission-making-helpers/assets/22172917/aac3fe37-19e4-4447-8b82-9255ce1b2491)
+![image](https://github.com/tiwaz1994/mission-making-helpers/assets/22172917/b1f78fc8-19aa-4b17-a0b7-9c75cf143c9a)
