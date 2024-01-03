@@ -66,7 +66,7 @@ nothing
 Returns distance to closest player from position
 
 **Parameters:**
-- _pos - position
+- pos - position
 
 **Returns:**
 NUMBER - distance
@@ -110,7 +110,7 @@ Fills up a units inventory with ammo based on what he already has
 - unit: OBJECT - the unit which inventory should be filled up
 
 **Returns:**
-TODO
+nothing
 
 **Examples:**
 
@@ -127,10 +127,11 @@ this call twz_common_fnc_fillInventory
 Forces certain face on playable unit. Persists through respawn.
 
 **Parameters:**
-- TODO
+- object - OBJECT - playable unit
+- face - STRING - classname of the face
 
 **Returns:**
-TODO
+nothing
 
 **Examples:**
 
@@ -197,7 +198,7 @@ Teleports a group of players with a transition.
 - text : STRING - text to display to the players during transition
 
 **Returns:**
-TODO
+nothing
 
 **Examples:**
 
@@ -216,10 +217,13 @@ Teleports local client with fancy transition
 	Fades out, shows text and teleports the player before fading back in again.
 
 **Parameters:**
-- TODO
+- destination - ARRAY - position array
+- text - STRING - text shown during transition
+- speed - NUMBER - speed of the transition
+- sound - STRING - classname of the sound
 
 **Returns:**
-TODO
+nothing
 
 **Examples:**
 
@@ -294,126 +298,6 @@ nothing
 
 **Author:** Tiwaz
 
-## disableVoice
-
-**Description:**
-Disables player voices.
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-playerDisableVoice = 1; - in description.ext enables this feature
-```
-
-**Author:** Tiwaz
-
-## harderToSpot
-
-**Description:**
-Makes players harder to spot via unit traits.
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-playerHarderToSpot = 1; - in description.ext enables this feature
-```
-
-**Author:** Tiwaz
-
-## persistentInsignia
-
-**Description:**
-Ensures insignia stays the same after respawn, only for players
-
-**Parameters:**
-- None
-
-**Returns:**
-Nothing
-
-**Examples:**
-
-1. 
-```
-persistentInsignia = 1; in description.ext to enable
-```
-
-**Author:** Tiwaz
-
-## serverViewDistance
-
-**Description:**
-Sets the servers viewdistance, which also acts as the limit for all clients viewdistance.
-	Increasing the server viewdistance impacts AI calculations on the server. Be sensible with it.
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-serverViewDistance = 1000; in description.ext to set viewDistance to 1000 meters
-```
-
-**Author:** Tiwaz
-
-## weaponOnBack
-
-**Description:**
-Automaticaly lowers player weapon on respawn.
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-playerWeaponOnBack = 1; - in description.ext to enable
-```
-
-**Author:** Tiwaz
-
-## zeusRespawnNotification
-
-**Description:**
-System for showing notifications to zeus whenever players respawn.
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-In description.ext:
-	zeusRespawnNotificationDuration = 15; - how long respawned player notification is shown
-	zeusRespawnNotification = 1; - enables this system
-```
-
-**Author:** Tiwaz
-
 ## applyLoadouts
 
 **Description:**
@@ -483,106 +367,6 @@ Nothing
 
 1. 
 ```
-
-```
-
-**Author:** Tiwaz
-
-## moduleBox
-
-**Description:**
-Called by box module
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleBoxSpawner
-
-**Description:**
-Called by box spawner module
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleLoadout
-
-**Description:**
-Called by box loadout module
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleLoadoutSelection
-
-**Description:**
-Called by loadout selection module
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleOverwriteLoadout
-
-**Description:**
-Called by overwrite loadout module
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
 TODO
 ```
 
@@ -591,13 +375,20 @@ TODO
 ## createTeleporter
 
 **Description:**
-TODO
+Creates a telporter object
 
 **Parameters:**
-- TODO
+- object - the teleporter
+- speed - teleportation transition speed
+- sound - sound played on transition
+- locationDataArray - array in following format
+- name - name of the location
+- text - transition text shown during teleportation
+- areaOrObject - area or object which will be teleportation destination. If its an area there is some randomization.
+- safe - true or false whether exact positions should be used or it should check for a safe position away from objects for placement
 
 **Returns:**
-TODO
+nothing
 
 **Examples:**
 
@@ -628,73 +419,13 @@ _logic call twz_common_fnc_getArea
 
 **Author:** Tiwaz
 
-## moduleObjectInit
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleTeleporter
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## groupModuleSpawn
-
-**Description:**
-Uses group modules placed in mission to spawn a group.
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
 ## lambs
 
 **Description:**
 Returns wether or not lambs is loaded
 
 **Parameters:**
-- TODO
+- none
 
 **Returns:**
 boolean
@@ -703,167 +434,9 @@ boolean
 
 1. 
 ```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleAttack
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleDefend
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleGroups
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleInsertionPoint
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## modulePatrol
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## spawnAllGroups
-
-**Description:**
-Used with task modules to spawn all groups
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## moduleRespawn
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
-```
-
-**Author:** Tiwaz
-
-## wave
-
-**Description:**
-TODO
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
+if (call twz_populator_fnc_lambs) then {
+        hint "lambs is active";
+    };
 ```
 
 **Author:** Tiwaz
@@ -891,26 +464,6 @@ logic: OBJECT - the logic representing the service point
 1. 
 ```
 servicePoint = [[0,0,0],[10, 10, 0, false, 5]] call twz_vehicleService_fnc_createServicePoint;
-```
-
-**Author:** Tiwaz
-
-## moduleServicePoint
-
-**Description:**
-Called by module globally
-
-**Parameters:**
-- TODO
-
-**Returns:**
-TODO
-
-**Examples:**
-
-1. 
-```
-TODO
 ```
 
 **Author:** Tiwaz
